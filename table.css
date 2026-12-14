@@ -503,3 +503,16 @@ dialog[data-kind="manage"] #deal-controls:not(:empty){margin-top:1.25rem}
 #recent-tables summary{cursor:pointer;color:#d4bddf}
 .owner-export{margin-top:1.2rem;border-top:1px solid #534363;padding-top:1rem}
 .owner-export p{margin:.75rem 0}
+.room>.room-tools{display:flex;flex-wrap:wrap;gap:.35rem}
+.room>.room-tools .btn{flex:1 0 auto;min-height:38px}
+#run-info,#music-panel{padding:.65rem;background:#1b1527;border:1px solid #695078;border-radius:.65rem;text-align:center;margin:.5rem 0;color:#e8d9ee;font-variant-numeric:tabular-nums}
+#run-info small,#music-panel p{color:#d3bddf;font-size:.78rem}
+#run-info strong,#vote-seconds{color:#ffdb94}
+.odds,.run-buttons,#music-panel form{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.run-buttons button,#music-panel input{flex:1;min-width:0}
+#music-panel iframe{display:block;width:100%;max-width:640px;aspect-ratio:16/9;min-width:200px;min-height:200px;border:0;margin:auto}
+.pip{display:inline-block;background:#fcfaff;color:#211b2a;border-radius:.25rem;padding:.22rem;margin:.12rem;font-size:.95rem}
+.pip.red{color:#b20b37}
+.live-stats th,.live-stats td{font-variant-numeric:tabular-nums;padding:.6rem .24rem;font-size:.85rem}
+.live-stats th:first-child{overflow-wrap:anywhere;white-space:normal;max-width:9em}
+@media(max-width:600px){.room>.room-tools .btn{padding:.26rem;font-size:.74rem;min-width:20%}.odds{font-size:.78rem}.pip{font-size:.8rem}.live-stats th,.live-stats td{font-size:.74rem}}

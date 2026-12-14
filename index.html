@@ -6,10 +6,10 @@
   <meta name="theme-color" content="#100e19">
   <title>德州撲克｜朋友牌桌</title>
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://0.peerjs.com wss://0.peerjs.com">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src https://0.peerjs.com wss://0.peerjs.com">
   <meta name="robots" content="noindex,nofollow">
-  <link rel="stylesheet" href="./table.css?v=5536088250da0447">
-  <script type="module" src="./app.js?v=a1875137052ff9f7"></script>
+  <link rel="stylesheet" href="./table.css?v=54ad1244d973aca4">
+  <script type="module" src="./app.js?v=f996a6c7ac4475cf"></script>
 </head>
 <body>
   <header class="topbar">
@@ -63,14 +63,16 @@
       <button type="button" class="btn" id="accounts">帳本</button>
       <button type="button" class="btn" id="help">牌型大小</button>
       <button type="button" class="btn" id="sound" aria-pressed="false">提示音：關</button>
+      <button class="btn" id="stats">統計</button><button class="btn" id="music">音樂</button>
     </nav>
+    <section id="music-panel" hidden></section>
     <p class="round-note" id="round-note"></p>
     <div class="game-layout">
 
         <section class="felt" aria-label="公共牌與底池">
           <div class="felt-top"><span id="hand-no"></span><strong id="street"></strong></div>
           <div class="wager-summary"><span id="wager-actor"></span></div>
-          <div class="table-arena" id="table-arena">
+          <section id="run-info" hidden></section><div class="table-arena" id="table-arena">
             <div class="table-center">
               <div class="pot"><span>底池</span><strong id="pot">0</strong></div>
               <button type="button" class="board" id="board" aria-label="放大公共牌" disabled></button>
