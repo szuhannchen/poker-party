@@ -503,8 +503,8 @@ dialog[data-kind="manage"] #deal-controls:not(:empty){margin-top:1.25rem}
 #recent-tables summary{cursor:pointer;color:#d4bddf}
 .owner-export{margin-top:1.2rem;border-top:1px solid #534363;padding-top:1rem}
 .owner-export p{margin:.75rem 0}
-.room>.room-tools{display:flex;flex-wrap:wrap;gap:.35rem}
-.room>.room-tools .btn{flex:1 0 auto;min-height:38px}
+.room>.room-tools{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:.4rem;border-bottom:0;padding-bottom:0}
+.room>.room-tools .btn{padding:.35rem .1rem;min-height:44px;min-width:0;font-size:.85rem;white-space:normal}
 #run-info,#music-panel{padding:.65rem;background:#1b1527;border:1px solid #695078;border-radius:.65rem;text-align:center;margin:.5rem 0;color:#e8d9ee;font-variant-numeric:tabular-nums}
 #run-info small,#music-panel p{color:#d3bddf;font-size:.78rem}
 #run-info strong,#vote-seconds{color:#ffdb94}
@@ -515,4 +515,38 @@ dialog[data-kind="manage"] #deal-controls:not(:empty){margin-top:1.25rem}
 .pip.red{color:#b20b37}
 .live-stats th,.live-stats td{font-variant-numeric:tabular-nums;padding:.6rem .24rem;font-size:.85rem}
 .live-stats th:first-child{overflow-wrap:anywhere;white-space:normal;max-width:9em}
-@media(max-width:600px){.room>.room-tools .btn{padding:.26rem;font-size:.74rem;min-width:20%}.odds{font-size:.78rem}.pip{font-size:.8rem}.live-stats th,.live-stats td{font-size:.74rem}}
+@media(max-width:600px){.odds{font-size:.78rem}.pip{font-size:.8rem}.live-stats th,.live-stats td{font-size:.74rem}}
+
+html{color-scheme:dark}
+button,summary,a{touch-action:manipulation;-webkit-tap-highlight-color:#d7adff33}
+dialog{overscroll-behavior:contain}
+dialog .close{width:44px;height:44px;flex:none}
+.bar-actions .btn,.stack-toolbar #rebuy,.bet-drawer>summary,#music-panel .btn,.run-buttons .btn{min-height:44px;min-width:44px}
+.stats-guide summary,#recent-tables summary{cursor:pointer;padding-block:.75rem;min-height:44px}
+.stats-guide summary:hover,#recent-tables summary:hover{color:var(--gold)}
+#music-panel form{max-width:640px;margin:auto}
+#music-panel label{flex-basis:100%;text-align:left}
+#music-panel p{margin-block:.5rem}
+#music-panel input,#bet-amount,.dialog-form input,.entry-form input{font-size:1rem}
+.entry-intro #entry-note{margin-top:.6rem;line-height:1.6;text-wrap:balance}
+.entry{padding-block:1.75rem;gap:1.25rem}
+.room .control-turn{font-size:.875rem}
+@media(max-width:720px){
+ .entry{padding-block:1.25rem;gap:1rem}
+ .entry-intro #entry-note{font-size:.875rem;max-width:24rem}
+ .entry-form{gap:.8rem}
+ .deck-illustration{display:none}
+ .room>.room-tools{grid-template-columns:repeat(12,minmax(0,1fr));gap:.35rem}
+ .room>.room-tools .btn{grid-column:span 3;font-size:clamp(.78rem,3.5vw,.9rem)}
+ .room>.room-tools .btn:nth-child(n+5){grid-column:span 4}
+ .bar-actions{gap:.4rem}
+ .peer-note{font-size:.8rem;margin-block:.35rem}
+ .room{padding-top:.5rem}
+ .room-title{margin-bottom:.5rem}
+}
+@media(max-width:720px) and (orientation:portrait){
+ html{scroll-padding-bottom:calc(var(--controls-height,0px) + env(safe-area-inset-bottom))}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}

@@ -8,8 +8,8 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com; connect-src https://0.peerjs.com wss://0.peerjs.com">
   <meta name="robots" content="noindex,nofollow">
-  <link rel="stylesheet" href="./table.css?v=54ad1244d973aca4">
-  <script type="module" src="./app.js?v=f996a6c7ac4475cf"></script>
+  <link rel="stylesheet" href="./table.css?v=674d5f3b6bb252e7">
+  <script type="module" src="./app.js?v=9e67656e953962cf"></script>
 </head>
 <body>
   <header class="topbar">
@@ -24,19 +24,16 @@
 
   <main id="entry" class="wrap entry" hidden>
     <section class="entry-intro">
-      <p class="eyebrow">POKER PARTY · 測試版</p>
       <h1 id="entry-title">開一桌德州撲克</h1>
-      <div class="gold-rule" aria-hidden="true"><span>◆</span></div>
-      <p id="entry-note">請保持開桌分頁開啟，避免裝置休眠。完整手牌存於本機，收桌前請匯出。</p>
+      <p id="entry-note">開桌期間請勿關閉分頁或讓裝置休眠。完整手牌存於本機，收桌前請匯出。</p>
       <div class="deck-illustration" aria-hidden="true">
         <span class="cover-card back"></span>
         <span class="cover-card queen">Q<b>♥</b><i>Q</i></span>
         <span class="cover-card ace">A<b>♠</b></span>
       </div>
     </section>
-    <form class="panel entry-form" id="join-form">
-      <h2 id="form-title">開桌設定</h2>
-      <label>我的暱稱<input name="name" type="text" maxlength="24" autocomplete="nickname" placeholder="朋友怎麼稱呼你？" required></label>
+    <form class="panel entry-form" id="join-form" aria-labelledby="entry-title" autocomplete="off">
+      <label>我的暱稱<input name="name" type="text" maxlength="24" autocomplete="nickname" spellcheck="false" required></label>
       <div id="opening-settings">
         <label>每人起始籌碼<input name="startingStack" type="number" inputmode="numeric" min="1" step="1" value="1500" required></label>
         <div class="double">
@@ -46,7 +43,7 @@
       </div>
       <p class="error" id="entry-error" role="alert"></p>
       <button class="btn primary wide" id="join-button">建立牌桌</button>
-      <p class="entry-footnote">2–10 人好友同桌</p>
+      <p class="entry-footnote">2–10 人好友同桌 · 測試版</p>
       <div id="recent-tables"></div>
     </form>
   </main>
@@ -54,7 +51,7 @@
   <div id="peer-status" class="wrap peer-note" role="status" hidden></div>
   <main id="room" class="wrap room" hidden>
     <div class="room-title">
-      <div><p class="eyebrow">THE PRIVATE TABLE</p><h1>朋友牌桌</h1><span id="room-info" class="muted"></span></div>
+      <div><h1>朋友牌桌</h1><span id="room-info" class="muted"></span></div>
       <span id="connection" role="status" class="connection">已連線</span>
     </div>
     <nav class="room-tools" aria-label="牌桌工具">
@@ -63,7 +60,7 @@
       <button type="button" class="btn" id="accounts">帳本</button>
       <button type="button" class="btn" id="help">牌型大小</button>
       <button type="button" class="btn" id="sound" aria-pressed="false">提示音：關</button>
-      <button class="btn" id="stats">統計</button><button class="btn" id="music">音樂</button>
+      <button class="btn" id="stats">統計</button><button class="btn" id="music" aria-controls="music-panel" aria-expanded="false">音樂</button>
     </nav>
     <section id="music-panel" hidden></section>
     <p class="round-note" id="round-note"></p>
@@ -71,7 +68,6 @@
 
         <section class="felt" aria-label="公共牌與底池">
           <div class="felt-top"><span id="hand-no"></span><strong id="street"></strong></div>
-          <div class="wager-summary"><span id="wager-actor"></span></div>
           <section id="run-info" hidden></section><div class="table-arena" id="table-arena">
             <div class="table-center">
               <div class="pot"><span>底池</span><strong id="pot">0</strong></div>
@@ -79,7 +75,6 @@
             </div>
             <div class="wager-grid" id="wagers" aria-label="固定座位與本輪下注"></div>
           </div>
-          <div class="turn" id="turn" aria-live="polite"></div>
         </section>
         <section class="panel player-panel" aria-label="我的操作">
           <p class="control-turn" id="control-turn" role="status"></p>
@@ -93,7 +88,6 @@
         </section>
         <section id="result-panel" class="panel" aria-live="polite" hidden><h2 id="results-title">本手結算</h2><ul id="results"></ul></section>
       <aside class="panel seats-panel">
-        <p id="seat-turn" class="seat-turn" aria-live="polite"></p>
         <details id="players-details" open>
           <summary class="section-head"><span>在桌玩家</span><span class="muted" id="seat-count"></span></summary>
           <ol id="seats" class="seats"></ol>
@@ -102,7 +96,7 @@
     </div>
   </main>
   <p id="loading" class="wrap loading" role="status">正在開啟牌桌…</p>
-  <dialog id="dialog">
+  <dialog id="dialog" aria-labelledby="dialog-title">
     <div class="dialog-top"><h2 id="dialog-title"></h2><button type="button" class="close" id="close" aria-label="關閉">×</button></div>
     <div id="dialog-content"></div>
     <p class="error" id="dialog-error" role="alert"></p>
